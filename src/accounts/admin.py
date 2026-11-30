@@ -7,6 +7,7 @@ from django.template.response import TemplateResponse
 from django.urls import path, reverse
 from django.utils.translation import gettext_lazy as _
 from .models import OnboardingEmail
+from .utils import make_random_password
 
 
 @admin.register(OnboardingEmail)
@@ -43,7 +44,7 @@ class UserAdmin(BaseUserAdmin):
                 messages.error(request, _("No onboarding email template configured."))
             else:
                 # Generate new password
-                password = User.objects.make_random_password(length=12)
+                password = make_random_password(length=12)
                 user.set_password(password)
                 user.save()
 

@@ -7,6 +7,7 @@ from django.utils.translation import gettext as _
 from django.views.generic.edit import UpdateView, FormView
 from accounts.forms import UserBasicForm, OnboardingForm
 from accounts.models import OnboardingEmail
+from .utils import make_random_password
 
 
 class ProfileView(LoginRequiredMixin, UpdateView):
@@ -31,7 +32,7 @@ class OnboardingView(PermissionRequiredMixin, FormView):
 
     def form_valid(self, form):
         # Generate random password
-        password = User.objects.make_random_password(length=12)
+        password = make_random_password(length=12)
 
         # Create user
         user = User.objects.create_user(
